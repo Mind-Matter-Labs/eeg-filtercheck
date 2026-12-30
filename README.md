@@ -13,12 +13,13 @@
 
 ## Key Findings
 
-We evaluate **8 open-weight EEG foundation models** (spanning up to 800,000 pretraining hours: `Meta UBM`, `MIND-EEG`, `CBraMod`, `LaBraM`, `LUNA`, `BrainOmni`, `BIOT`, `EEGPT`), from-scratch **`EEGNet`**, and two classical baselines (`Bandpower+LR`, `Riemannian`) across **5 public cross-session / cross-night datasets** (`n=73` analyzed subjects, 2–64 channels: MI, ErrP, Sleep Staging).
+We tested **8 open-weight EEG foundation models** (up to 800k pretraining hours), **`EEGNet`**, and **2 classical baselines** across **5 public datasets** (`n=73` subjects, 2–64 channels: motor imagery, ErrP, and sleep staging).
 
-1. **Pretraining scale does not confer invariance.** Even inside Meta's official `0.1–75 Hz` + notch processor, `Meta UBM` (113k h) jumps from `0.512 → 0.921` on `EEGMMIDB` (`n=30`) and `0.644 → 0.964` on `BCI IV 2a`. Frozen `MIND-EEG` (800k h) inverts reversed-skew AUROC down to **`0.016`**.
-2. **Identical-passband `causal vs. zero-phase` filtering** (`0.5–40 Hz` `sosfilt` vs. `sosfiltfilt`) hijacks **all 8 EEG-FMs** (`Δ = +0.14` to `+0.45`) and `EEGNet` (`0.995 → 0.013`).
-3. **SNR-gated & tokenizer-specific.** On high-SNR `Sleep-EDF` (Wake vs. N2/N3, AUROC `0.95–0.99`), models barely shift (`Δ ≤ 0.03`). At realistic partial confounding (`p = 0.70–0.80`) on moderate-SNR MI, major FMs flip **1.8×–2.5× faster than from-scratch `EEGNet`**. Sharp spectral cuts (`20 Hz` notch, `40/35 Hz` LPF) selectively disrupt STFT-tokenized `BIOT` (`+0.30 / +0.41`), while gain scaling (`1.08×`) hits `Meta UBM` (`+0.15`) and leaves z-scored models untouched (`0.00`).
-4. **Simple fix — cutoff matters.** Randomized HPF augmentation (`0.3–1.5 Hz`) during fine-tuning cuts the flip gap **4.6×–6.8×** on `CBraMod` & `LaBraM` while improving clean AUROC `+5–8 pts`; `LUNA` requires cutoffs `≥ max(f_train)` (`1.0–2.5 Hz`: **5.0× reduction**; fixed `1.5 Hz`: **`0.000`**).
+1. **More pretraining doesn't fix it.** Tiny slow-drift filter differences (`0.5` vs. `1.0 Hz`) make coin-flip guessing look like SOTA — even inside Meta's own preprocessor, `Meta UBM` (113k h) jumps from `0.51 → 0.92` on `EEGMMIDB`, and frozen `MIND-EEG` (800k h) drops to `0.016` when filters are reversed.
+2. **Live vs. offline filtering breaks all 8 models.** Filtering the *exact same* `0.5–40 Hz` band causally (live headset) vs. zero-phase (offline archive) shifts every single EEG-FM (`+0.14` to `+0.45` AUROC).
+3. **Easy tasks hide the bug — harder tasks expose it.** On loud deep-sleep waves (`Sleep-EDF`), models barely budge (`≤ 0.03`). On subtler motor imagery with partial confounding, major FMs flip **1.8×–2.5× faster** than tiny from-scratch `EEGNet`.
+4. **Each architecture has its own blind spot.** Sharp frequency cuts hit spectrogram-based `BIOT` hardest; an `8%` volume bump shifts `Meta UBM` (`+0.15`) while leaving z-scored models untouched (`0.00`).
+5. **Simple fix — mind the cutoff.** Randomly varying the high-pass filter during fine-tuning cuts the shortcut gap **4.6×–6.8×** on `CBraMod` & `LaBraM` (boosting clean accuracy **+5–8 pts**). On `LUNA`, augmentation has to stay `≥ 1.0 Hz` (`1.0–2.5 Hz`: **5.0× reduction**; fixed `1.5 Hz`: `0.000`).
 
 ![EEG-FilterCheck Overview](results/figs/fig1_all_models_heatmap.png)
 
