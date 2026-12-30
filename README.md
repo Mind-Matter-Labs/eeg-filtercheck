@@ -4,7 +4,8 @@
 
 *Foram Shah & Divya Karnani — Mind Matter Labs*
 
-- **Preprint (bioRxiv):** `<BIORXIV_URL>`
+- **Preprint (bioRxiv):** https://www.biorxiv.org/content/10.64898/2026.12.26.776872v1
+- **DOI:** [`10.64898/2026.12.26.776872`](https://doi.org/10.64898/2026.12.26.776872)
 - **Blog post:** `<BLOG_URL>`
 - **License:** Apache-2.0 (code) · CC BY 4.0 (preprint & figures)
 
@@ -90,6 +91,6 @@ Full CSV: [`results/leaderboard.csv`](results/leaderboard.csv).
   author  = {Shah, Foram and Karnani, Divya},
   journal = {bioRxiv},
   year    = {2026},
-  doi     = {<BIORXIV_DOI>}
+  doi     = {10.64898/2026.12.26.776872}
 }
 ```
