@@ -1,0 +1,11 @@
+torch>=2.2
+numpy>=1.26
+scipy>=1.11
+scikit-learn>=1.4
+mne>=1.7
+moabb>=1.0
+pyriemann>=0.6
+braindecode>=1.0
+huggingface_hub>=0.23
+boto3>=1.34
+matplotlib>=3.8
